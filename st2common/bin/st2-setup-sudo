@@ -49,6 +49,9 @@ case "$SECURITY_MODE" in
 # ST2 service can only execute commands from /opt/stackstorm
 # This provides enhanced security by limiting the scope of sudo access
 
+# st2 is a non-interactive system service account; skip PAM account management
+Defaults:st2 !pam_acct_mgmt
+
 # Allow execution of pack actions, sensors, and ST2 scripts
 Cmnd_Alias ST2_COMMANDS = /opt/stackstorm/packs/*/actions/*, \
                            /opt/stackstorm/packs/*/sensors/*, \
@@ -74,6 +77,9 @@ EOF
 # ST2 Legacy Security Mode (backward compatible)
 # ST2 service has broad sudo access to maintain compatibility with existing actions
 # This is the default mode to ensure smooth upgrades
+
+# st2 is a non-interactive system service account; skip PAM account management
+Defaults:st2 !pam_acct_mgmt
 
 # Explicitly deny changing security settings to prevent privilege escalation
 Cmnd_Alias DANGEROUS = /usr/bin/passwd root, \
