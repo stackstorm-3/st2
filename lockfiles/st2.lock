@@ -40,7 +40,7 @@
 //     "networkx",
 //     "openapi-spec-validator",
 //     "orjson",
-//     "orquesta@ git+https://github.com/StackStorm/orquesta.git",
+//     "orquesta@ git+https://github.com/stackstorm-3/orquesta.git",
 //     "oslo.config",
 //     "paramiko<4.0.0",
 //     "pika",
@@ -3306,7 +3306,7 @@
             {
               "algorithm": "sha256",
               "hash": "1762d2783dd190bccc3ebbc5023463f2234c8b04cce7047025f8d8c3665316aa",
-              "url": "git+https://github.com/StackStorm/orquesta.git"
+              "url": "git+https://github.com/stackstorm-3/orquesta.git"
             }
           ],
           "project_name": "orquesta",

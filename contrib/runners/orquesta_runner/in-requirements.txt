@@ -1,3 +1,3 @@
-orquesta@ git+https://github.com/StackStorm/orquesta.git
+orquesta@ git+https://github.com/stackstorm-3/orquesta.git
 setuptools
 referencing

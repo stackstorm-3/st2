@@ -29,7 +29,7 @@ mongoengine==0.29.3
 networkx==3.3
 openapi-spec-validator==0.9.0
 orjson==3.12.0
-orquesta@ git+https://github.com/StackStorm/orquesta.git
+orquesta@ git+https://github.com/stackstorm-3/orquesta.git
 oslo.config==9.6.0
 paramiko==3.5.1
 pyOpenSSL<25.2
