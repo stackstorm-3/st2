@@ -21,7 +21,7 @@ on:
       pkg_release:
         description: 'Package release/revision number (ST2PKG_RELEASE)'
         required: false
-        default: '1'
+        default: '1.st3'
         type: string
       st2_packages_repo:
         description: 'st2-packages repository URL'
@@ -97,7 +97,7 @@ jobs:
             export NOTESTS="${DISTRO}"
           fi
           .circle/buildenv_st2.sh
-          PKG_RELEASE="${{ inputs.pkg_release || '1' }}"
+          PKG_RELEASE="${{ inputs.pkg_release || '1.st3' }}"
           if grep -q '^export ST2PKG_RELEASE=' ~/.buildenv; then
             sed -i "s/^export ST2PKG_RELEASE=.*/export ST2PKG_RELEASE=${PKG_RELEASE}/" ~/.buildenv
           else

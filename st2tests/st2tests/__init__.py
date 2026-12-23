@@ -32,4 +32,4 @@ __all__ = [
     "WorkflowTestCase",
 ]
 
-__version__ = "3.10dev"
+__version__ = "3.10dev+st3"
