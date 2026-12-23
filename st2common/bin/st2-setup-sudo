@@ -56,18 +56,16 @@ Cmnd_Alias ST2_COMMANDS = /opt/stackstorm/packs/*/actions/*, \
                            /usr/bin/bash -c /opt/stackstorm/*, \
                            /bin/bash -c /opt/stackstorm/*
 
-# Allow st2 to run commands as stanley and root users
-# Only commands from ST2_COMMANDS alias are allowed
-st2 ALL=(stanley) NOPASSWD: ST2_COMMANDS
-st2 ALL=(root) NOPASSWD: ST2_COMMANDS
-
 # Explicitly deny dangerous security-related commands
 Cmnd_Alias DANGEROUS = /usr/bin/passwd, \
                        /usr/sbin/visudo, \
                        /bin/su, \
                        /usr/bin/sudo
 
-st2 ALL=(ALL) !DANGEROUS
+# Allow st2 to run commands as stanley and root users
+# Only commands from ST2_COMMANDS alias are allowed
+st2 ALL=(stanley) NOPASSWD: SETENV: ST2_COMMANDS, !DANGEROUS
+st2 ALL=(root) NOPASSWD: SETENV: ST2_COMMANDS, !DANGEROUS
 EOF
         ;;
 
@@ -77,14 +75,12 @@ EOF
 # ST2 service has broad sudo access to maintain compatibility with existing actions
 # This is the default mode to ensure smooth upgrades
 
-# Allow st2 to run as stanley and root users with full sudo access
-st2 ALL=(stanley,root) NOPASSWD: ALL
-
-# Still explicitly deny changing security settings to prevent privilege escalation
+# Explicitly deny changing security settings to prevent privilege escalation
 Cmnd_Alias DANGEROUS = /usr/bin/passwd root, \
                        /usr/sbin/visudo
 
-st2 ALL=(ALL) !DANGEROUS
+# Allow st2 to run as stanley and root users with full sudo access
+st2 ALL=(stanley,root) NOPASSWD: SETENV: ALL, !DANGEROUS
 EOF
         ;;
 esac
