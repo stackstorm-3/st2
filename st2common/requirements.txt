@@ -44,7 +44,7 @@ retrying==1.4.2
 routes==2.5.1
 semver==3.0.4
 six==1.17.0
-st2-rbac-backend@ git+https://github.com/StackStorm/st2-rbac-backend.git@master
+st2-rbac-backend@ git+https://github.com/stackstorm-3/st2-rbac-backend.git@master
 tenacity==9.1.4
 tooz==8.1.0
 urllib3==2.7.0

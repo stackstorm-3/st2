@@ -15,7 +15,7 @@ networkx
 # used by networkx
 decorator
 orquesta@ git+https://github.com/StackStorm/orquesta.git
-st2-rbac-backend@ git+https://github.com/StackStorm/st2-rbac-backend.git@master
+st2-rbac-backend@ git+https://github.com/stackstorm-3/st2-rbac-backend.git@master
 oslo.config
 paramiko
 # pynacl is used by paramiko and version needs to be pinned

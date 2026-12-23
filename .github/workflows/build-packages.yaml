@@ -26,7 +26,7 @@ on:
       st2_packages_repo:
         description: 'st2-packages repository URL'
         required: false
-        default: 'https://github.com/StackStorm/st2-packages'
+        default: 'https://github.com/stackstorm-3/st2-packages'
         type: string
       st2_packages_ref:
         description: 'st2-packages branch/tag'
@@ -52,7 +52,7 @@ jobs:
       DISTROS: ${{ matrix.distro }}
       DISTRO: ${{ matrix.distro }}
       CIRCLE_NODE_INDEX: '0'
-      ST2_PACKAGES_REPO: ${{ inputs.st2_packages_repo || 'https://github.com/StackStorm/st2-packages' }}
+      ST2_PACKAGES_REPO: ${{ inputs.st2_packages_repo || 'https://github.com/stackstorm-3/st2-packages' }}
       ST2_PACKAGES_REF: ${{ inputs.st2_packages_ref || 'master' }}
       ST2_PACKAGES: 'st2'
       ST2_CHECKOUT: '0'
