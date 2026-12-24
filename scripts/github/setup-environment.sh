@@ -6,7 +6,11 @@
 # setting environment variables, so we can use shell logic
 # https://docs.github.com/en/free-pro-team@latest/actions/reference/workflow-commands-for-github-actions#setting-an-environment-variable
 
-IS_NIGHTLY_BUILD=$([ "${GITHUB_EVENT_NAME}" = "schedule" ] && echo "yes" || echo "no")
+if [ "${GITHUB_EVENT_NAME}" = "schedule" ] || [ "${INPUT_IS_NIGHTLY:-false}" = "true" ]; then
+    IS_NIGHTLY_BUILD="yes"
+else
+    IS_NIGHTLY_BUILD="no"
+fi
 # shellcheck disable=SC2086
 echo "IS_NIGHTLY_BUILD=${IS_NIGHTLY_BUILD}" >> ${GITHUB_ENV}
 
